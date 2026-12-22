@@ -1,0 +1,30 @@
+#!name = 肯德基去广告
+#!desc = 移除启动广告 移除弹窗广告 精简首页 精简会员中心页
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/92/c4/1792c4fb-5388-00f7-ae04-41628960f55f/AppIcon-1x_U007emarketing-0-10-0-0-85-220-0.png/512x512bb.jpg
+#!loon_version = 3.5.3(1014)
+
+[Argument]
+homePromoZone = switch, true, false, tag=首页-热卖与推荐优惠, desc=隐藏首页「工作日晚餐热卖 / 随心拼 / 超值OK / 优惠券红包」推荐区
+homeRetailFeeds = switch, true, false, tag=首页-百胜出品与零售好物, desc=隐藏首页下方「百胜出品 D197猫山王 / 咖啡精品 / 零售好物」推广卡片
+aiOrderBubble = switch, true, false, tag=底栏-AI点餐引导气泡, desc=隐藏底栏「AI点餐」上方悬浮的「有什么新品」黑色引导气泡
+memberCampus = switch, true, false, tag=会员-校园专区, desc=隐藏会员中心「校园专区（连续打卡赢充能好礼）」模块
+memberCalendar = switch, true, false, tag=会员-陪伴日历, desc=隐藏会员中心底部「陪伴日历 / 明星海报」卡片
+
+[Rule]
+DOMAIN, adttrackingprd.hwwt8.com, REJECT
+DOMAIN, trackingprd.hwwt8.com, REJECT
+IP-CIDR, 203.107.1.1/32, REJECT, no-resolve
+IP-CIDR, 203.107.1.33/32, REJECT, no-resolve
+IP-CIDR, 203.107.1.34/32, REJECT, no-resolve
+IP-CIDR, 203.107.1.35/32, REJECT, no-resolve
+
+[Script]
+http-request ^https?:\/\/res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:apphome6|bootStrap\/rn|pop|media_pop|newFeeds|promotionZone|components\/app\/calendar|configuration\/index\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json) script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js, timeout=5, tag=肯德基缓存去重
+http-response ^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/(?:newad(?:\/(?:bootStrap|newpop|promotionzone|newFeeds|multiBrand))?|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd)|res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:apphome6|bootStrap\/rn|pop|media_pop|newFeeds|promotionZone|components\/app\/calendar|configuration\/index\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|map\.kfc\.com\.cn\/map_coupon\/crowdChannel\/memberCenter\/query|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/getUserWelcome) script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js, requires-body=true, timeout=10, argument={homePromoZone,homeRetailFeeds,aiOrderBubble,memberCampus,memberCalendar}, tag=肯德基净化
+
+[MitM]
+hostname = dynamicad.kfc.com.cn, res.kfc.com.cn, map.kfc.com.cn, aiagent.kfc.com.cn
+
