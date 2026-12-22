@@ -1,3 +1,9 @@
+#!name = 肯德基去广告
+#!desc = 移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+
 host, adttrackingprd.hwwt8.com, reject
 host, trackingprd.hwwt8.com, reject
 ip-cidr, 203.107.1.1/32, reject
@@ -5,8 +11,8 @@ ip-cidr, 203.107.1.33/32, reject
 ip-cidr, 203.107.1.34/32, reject
 ip-cidr, 203.107.1.35/32, reject
 
-^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/(?:newad\/(?:bootStrap|newpop|promotionzone)|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd)|res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:bootStrap\/rn\/[^?]+\.json|pop\/[^?]+\.json|media_pop\/[^?]+\.json|promotionZone\/(?!index\.json)[^?]+\.json|components\/app\/calendar\/(?!index\.json)[^?]+\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|(?:delivery\.4008823823\.com\.cn\/delivery-portal|rnorder\.kfc\.com\.cn\/preorder-portal)\/api\/v2\/activity\/magicCube|appprime\.kfc\.com\.cn\/api\/prime\/getComponentInfo|map\.kfc\.com\.cn\/map_coupon\/crowdChannel\/memberCenter\/query) url script-echo-response https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
+^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/(?:newad\/(?:bootStrap|newpop|promotionzone)|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd)|res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:bootStrap\/rn\/[^?]+\.json|pop\/[^?]+\.json|media_pop\/[^?]+\.json|promotionZone\/(?!index\.json)[^?]+\.json|components\/app\/calendar\/(?!index\.json)[^?]+\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|(?:delivery\.4008823823\.com\.cn\/delivery-portal|rnorder\.kfc\.com\.cn\/preorder-portal)\/api\/v2\/activity\/magicCube|appprime\.kfc\.com\.cn\/api\/prime\/getComponentInfo|map\.kfc\.com\.cn\/map_coupon\/crowdChannel\/memberCenter\/query|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/menu\/getUserWelcome) url script-echo-response https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
 ^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6|newFeeds|configuration\/index\.json) url script-request-header https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
-^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/app\/newad(?:\/(?:newFeeds|multiBrand))?(?:\?|$)|res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6|newFeeds|configuration\/index\.json)|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/getUserWelcome) url script-response-body https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
+^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/newad(?:\/(?:newFeeds|multiBrand))?|ordering\/ad)(?:\?|$)|res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6|newFeeds|configuration\/index\.json)|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/getUserWelcome) url script-response-body https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
 
 hostname = dynamicad.kfc.com.cn, res.kfc.com.cn, delivery.4008823823.com.cn, rnorder.kfc.com.cn, appprime.kfc.com.cn, map.kfc.com.cn, aiagent.kfc.com.cn
