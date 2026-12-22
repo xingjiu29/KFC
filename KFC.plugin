@@ -8,7 +8,7 @@
 
 [Argument]
 homePromoZone = switch, true, false, tag=首页-热卖与推荐优惠, desc=隐藏首页「工作日晚餐热卖 / 随心拼 / 超值OK / 优惠券红包」推荐区
-homeRetailFeeds = switch, true, false, tag=首页-百胜出品与零售好物, desc=隐藏首页下方「百胜出品 D197猫山王 / 咖啡精品 / 零售好物」推广卡片（加盟招商广告默认强制去除）
+homeRetailFeeds = switch, true, false, tag=首页-百胜出品与零售好物, desc=隐藏首页下方「百胜出品 D197猫山王 / 咖啡精品 / 零售好物」推广卡片
 orderRecommend = switch, true, false, tag=点餐-为你推荐, desc=隐藏「到店自取」和「外送到家」点餐页顶部的「为你推荐」横幅卡片
 aiOrderBubble = switch, true, false, tag=底栏-AI点餐引导气泡, desc=隐藏底栏「AI点餐」上方悬浮的「有什么新品」黑色引导气泡
 memberCampus = switch, true, false, tag=会员-校园专区, desc=隐藏会员中心「校园专区（连续打卡赢充能好礼）」模块
